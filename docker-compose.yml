@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./gifty-server
+    container_name: gifty-server
+    restart: unless-stopped
+    env_file:
+      - ./gifty-server/.env
+    ports:
+      - "3001:3001"
+
+  client:
+    build: ./gifty-client
+    container_name: gifty-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
