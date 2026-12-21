@@ -33,7 +33,7 @@ const Payment = () => {
       setOrderPlaced(true);
       dispatch(clearCart());
       dispatch(resetOrderStatus());
-      dispatch(getProducts()); // stock changed on the server
+      dispatch(getProducts());
     }
   }, [isSuccess, dispatch]);
 
@@ -42,7 +42,6 @@ const Payment = () => {
     navigate("/myorders");
   };
 
-  // Location-Based Service: get the customer's REAL position from the browser
   const getMyLocation = () => {
     setLocError("");
     if (!navigator.geolocation) {

@@ -1,13 +1,11 @@
 import mongoose from "mongoose";
 
-// Collection 3: zones (the areas of Oman that Gifty delivers to from its Muscat warehouse)
-// The customer's real location decides which zone they are in.
 const ZoneSchema = mongoose.Schema({
-  name: { type: String, required: true }, // governorate, e.g. "Muscat"
-  centre: { type: String, required: true }, // main town, e.g. "Muscat"
-  lat: { type: Number, required: true }, // GPS position of the zone's centre
+  name: { type: String, required: true },
+  centre: { type: String, required: true },
+  lat: { type: Number, required: true },
   lng: { type: Number, required: true },
-  isActive: { type: Boolean, default: true }, // false = we don't deliver there yet
+  isActive: { type: Boolean, default: true },
   addedOn: { type: Date, default: Date.now },
 });
 

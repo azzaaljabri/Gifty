@@ -54,7 +54,6 @@ const About = () => {
                 </CardBody>
             </Card>
 
-            {/* About the Developers section (in its own file: Developers.jsx) */}
             <Developers />
         </Container>
     )

@@ -1,7 +1,6 @@
 import { Row, Col, Card, CardBody, Badge } from "reactstrap";
 import { FaUserGraduate, FaBook, FaRobot } from "react-icons/fa";
 
-// TODO: put your real names and student IDs here
 const DEVELOPERS = [
   {
     name: "Sara Al-Azri",
@@ -46,7 +45,6 @@ const REFERENCES = [
   "Pexels (free product photos)",
 ];
 
-// must match the AI tools listed in the Project Report
 const AI_TOOLS = [
   {
     tool: "Claude (Anthropic)",

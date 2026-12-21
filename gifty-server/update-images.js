@@ -1,6 +1,3 @@
-// Run:  npm run update-images
-// Gives the 22 newer products their own photo (free photos from Pexels).
-// Only changes the "image" field of those products - users, orders and zones are NOT touched.
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import ProductModel from "./models/ProductModel.js";

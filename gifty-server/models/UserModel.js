@@ -6,7 +6,7 @@ const UserSchema = mongoose.Schema({
   email: { type: String, required: true, unique: true },
   phone: { type: String, required: true },
   password: { type: String, required: true },
-  userType: { type: String, default: "customer" }, // "customer" or "admin"
+  userType: { type: String, default: "customer" },
 });
 
 const UserModel = mongoose.model("users", UserSchema);
