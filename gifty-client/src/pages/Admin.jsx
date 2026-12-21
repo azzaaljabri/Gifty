@@ -15,7 +15,6 @@ import CuteAlert from "../components/CuteAlert";
 
 const blank = { name: "", category: "Flowers", price: "", stock: "", description: "", image: "", available: true };
 
-
 const resizeImage = (file) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();

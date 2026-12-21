@@ -12,7 +12,7 @@ import ZoneModel from "./models/ZoneModel.js";
 dotenv.config();
 
 const app = express();
-app.use(express.json({ limit: "5mb" })); // bigger limit so product pictures can be uploaded
+app.use(express.json({ limit: "5mb" }));
 app.use(cors());
 
 const connectString =
@@ -23,18 +23,14 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log("MongoDB error: " + err));
 
-/* ------------------------------------------------------------------
-   Business-logic helpers (all calculations happen on the server)
-------------------------------------------------------------------- */
 const CATEGORIES = ["Flowers", "Hampers", "Toys", "Home", "Gift Boxes", "Beauty"];
 const PAYMENT_METHODS = ["Card", "Cash on Delivery"];
-const FREE_DELIVERY_FROM = 30; // OMR - free delivery from this order total
-const FEE_IN_MUSCAT = 1; // OMR - delivery inside Muscat
-const FEE_OUTSIDE_MUSCAT = 2; // OMR - delivery anywhere else in Oman
-const DAYS_IN_MUSCAT = 0; // same-day delivery inside Muscat
-const DAYS_OUTSIDE_MUSCAT = 1; // next-day delivery anywhere else in Oman
+const FREE_DELIVERY_FROM = 30;
+const FEE_IN_MUSCAT = 1;
+const FEE_OUTSIDE_MUSCAT = 2;
+const DAYS_IN_MUSCAT = 0;
+const DAYS_OUTSIDE_MUSCAT = 1;
 
-// Distance between two GPS points in km (Haversine formula)
 const distanceKm = (lat1, lng1, lat2, lng2) => {
   const toRad = (d) => (d * Math.PI) / 180;
   const R = 6371;
@@ -46,15 +42,12 @@ const distanceKm = (lat1, lng1, lat2, lng2) => {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 };
 
-const round3 = (n) => Math.round(n * 1000) / 1000; // OMR has 3 decimals (baisa)
+const round3 = (n) => Math.round(n * 1000) / 1000;
 
-// Gifty is an online shop: every order is shipped from ONE warehouse in Muscat
 const WAREHOUSE = { name: "Gifty Warehouse, Muscat", lat: 23.588, lng: 58.406 };
 
-const MAX_KM_FROM_ZONE = 250; // further than this from every zone = outside Oman
+const MAX_KM_FROM_ZONE = 250;
 
-// Location-Based Service: find which delivery zone the customer is in.
-// The zone whose centre is closest to the customer's real GPS position wins.
 const findZone = async (lat, lng) => {
   const zones = await ZoneModel.find();
   let best = null;
@@ -69,21 +62,16 @@ const findZone = async (lat, lng) => {
   return { zone: best.zone };
 };
 
-// Distance from the warehouse to the customer, rounded to 0.1 km
 const kmFromWarehouse = (lat, lng) =>
   Math.round(distanceKm(WAREHOUSE.lat, WAREHOUSE.lng, lat, lng) * 10) / 10;
 
-// Delivery fee: 1 OMR inside Muscat, 2 OMR outside Muscat,
-// free for orders of OMR 30 or more
 const deliveryFeeFor = (zone, subtotal) => {
   if (subtotal >= FREE_DELIVERY_FROM) return 0;
   return zone.name === "Muscat" ? FEE_IN_MUSCAT : FEE_OUTSIDE_MUSCAT;
 };
 
-// Delivery time: same day inside Muscat, next day outside Muscat
 const deliveryDaysFor = (zone) => (zone.name === "Muscat" ? DAYS_IN_MUSCAT : DAYS_OUTSIDE_MUSCAT);
 
-// Earliest delivery date = today + the delivery days, as "YYYY-MM-DD"
 const earliestDate = (zone) => {
   const d = new Date();
   d.setDate(d.getDate() + deliveryDaysFor(zone));
@@ -103,7 +91,6 @@ const validateProduct = (p) => {
   if (!CATEGORIES.includes(p.category)) return "Invalid category";
   if (typeof p.price !== "number" || p.price <= 0 || p.price > 500) return "Price must be between 0 and 500 OMR";
   if (!Number.isInteger(p.stock) || p.stock < 0) return "Stock must be a whole number 0 or more";
-  // picture: one of our /images files, an uploaded picture (data:image/...) or a photo link (https://...)
   const img = p.image;
   if (typeof img !== "string" || !(img.startsWith("/images/") || img.startsWith("data:image/") || img.startsWith("https://")))
     return "Please choose a product picture";
@@ -111,9 +98,6 @@ const validateProduct = (p) => {
   return null;
 };
 
-/* ------------------------------------------------------------------
-   Users
-------------------------------------------------------------------- */
 app.post("/register", async (req, res) => {
   try {
     const { name, username, email, phone, password } = req.body;
@@ -151,7 +135,6 @@ app.post("/register", async (req, res) => {
 
 app.post("/login", async (req, res) => {
   try {
-    // the user can sign in with their email OR their username
     const { identifier, password } = req.body;
     const value = (identifier || "").trim().toLowerCase();
     const user = value.includes("@")
@@ -171,9 +154,6 @@ app.post("/login", async (req, res) => {
   }
 });
 
-/* ------------------------------------------------------------------
-   Products (CRUD)
-------------------------------------------------------------------- */
 app.get("/getProducts", async (req, res) => {
   try {
     const products = await ProductModel.find().sort({ addedOn: -1 });
@@ -193,7 +173,6 @@ app.post("/addProduct", async (req, res) => {
     const error = validateProduct(data);
     if (error) return res.status(400).json({ message: error });
 
-    // business rule: a product with no stock cannot be marked available
     data.available = data.stock > 0 ? Boolean(data.available) : false;
     data.price = round3(data.price);
 
@@ -237,9 +216,6 @@ app.delete("/deleteProduct/:id", async (req, res) => {
   }
 });
 
-/* ------------------------------------------------------------------
-   Delivery zones + Location-Based Service
-------------------------------------------------------------------- */
 app.get("/getZones", async (req, res) => {
   try {
     const zones = await ZoneModel.find();
@@ -249,7 +225,6 @@ app.get("/getZones", async (req, res) => {
   }
 });
 
-// Customer sends real GPS position -> distance from the warehouse, fee, zone and earliest date
 app.post("/deliveryQuote", async (req, res) => {
   try {
     const { lat, lng, subtotal } = req.body;
@@ -274,14 +249,10 @@ app.post("/deliveryQuote", async (req, res) => {
   }
 });
 
-/* ------------------------------------------------------------------
-   Orders
-------------------------------------------------------------------- */
 app.post("/placeOrder", async (req, res) => {
   try {
     const { customerName, email, phone, address, deliveryDate, paymentMethod, items, lat, lng } = req.body;
 
-    // ---- server-side validation ----
     if (!customerName || customerName.trim().length < 3)
       return res.status(400).json({ message: "Name must be at least 3 characters" });
     if (!/^[79]\d{7}$/.test(phone || ""))
@@ -301,17 +272,14 @@ app.post("/placeOrder", async (req, res) => {
     if (isNaN(date) || date < today)
       return res.status(400).json({ message: "Delivery date cannot be in the past" });
 
-    // ---- location-based service: which zone is the customer in? ----
     const result = await findZone(lat, lng);
     if (result.error) return res.status(400).json({ message: result.error });
     const zone = result.zone;
-    // business rule: the date must leave enough days for delivery to that zone
     if (String(deliveryDate).slice(0, 10) < earliestDate(zone))
       return res.status(400).json({
         message: `The earliest delivery date for ${zone.name} is ${earliestDate(zone)}`,
       });
 
-    // ---- business logic: prices come from the database, not the browser ----
     const orderItems = [];
     let subtotal = 0;
     for (const it of items) {
@@ -332,7 +300,6 @@ app.post("/placeOrder", async (req, res) => {
     const km = kmFromWarehouse(lat, lng);
     const deliveryFee = round3(deliveryFeeFor(zone, subtotal));
 
-    // reduce stock; mark unavailable when it reaches 0
     for (const it of orderItems) {
       const product = await ProductModel.findById(it.productId);
       product.stock -= it.qty;
@@ -390,7 +357,7 @@ app.put("/updateOrderStatus/:id", async (req, res) => {
     if (!order) return res.status(404).json({ message: "Order not found" });
 
     order.status = status;
-    if (status === "Delivered") order.isPaid = true; // cash collected on delivery
+    if (status === "Delivered") order.isPaid = true;
     await order.save();
     res.json({ order, message: "Status updated" });
   } catch (err) {

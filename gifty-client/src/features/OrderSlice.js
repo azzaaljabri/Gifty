@@ -4,14 +4,13 @@ import { API_URL } from "../config";
 
 const initialState = {
   orders: [],
-  quote: null, // distance from the warehouse + fee + zone + earliest date (location-based)
+  quote: null,
   isLoading: false,
   isSuccess: false,
   isError: false,
   message: "",
 };
 
-// Location-based service: send real GPS position, server works out the distance from our warehouse & the fee
 export const getDeliveryQuote = createAsyncThunk("orders/getDeliveryQuote", async (data, { rejectWithValue }) => {
   try {
     const response = await axios.post(`${API_URL}/deliveryQuote`, data);

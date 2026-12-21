@@ -1,8 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// Synchronous Redux state (no API calls) - the shopping cart
 const initialState = {
-  items: [], // { productId, name, price, image, qty, stock }
+  items: [],
 };
 
 export const cartSlice = createSlice({
@@ -13,7 +12,7 @@ export const cartSlice = createSlice({
       const p = action.payload;
       const item = state.items.find((i) => i.productId === p._id);
       if (item) {
-        if (item.qty < p.stock) item.qty += 1; // can't add more than the stock
+        if (item.qty < p.stock) item.qty += 1;
       } else {
         state.items.push({
           productId: p._id, name: p.name, price: p.price,
@@ -35,7 +34,6 @@ export const cartSlice = createSlice({
   },
 });
 
-// helper used by Cart and Payment pages (the server recalculates it again)
 export const cartSubtotal = (items) => items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
 export const { addToCart, setQty, removeFromCart, clearCart } = cartSlice.actions;

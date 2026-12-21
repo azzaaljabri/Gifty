@@ -34,7 +34,6 @@ const Footer = () => {
 
           <Col md="3" className="mb-4">
             <h5>Contact Details</h5>
-            {/* TODO: put your own project contact details here */}
             <p className="footer-contact"><FaRegEnvelope /> <span>info@gifty.om</span></p>
             <p className="footer-contact"><FaPhoneAlt /> <span>+968 2400 0000</span></p>
             <p className="footer-contact"><FaMapMarkerAlt /> <span>Al Khuwair, Muscat, Sultanate of Oman</span></p>

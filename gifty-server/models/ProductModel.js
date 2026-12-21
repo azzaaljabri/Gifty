@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-// Collection 1: products  (Text, Number, Boolean, Date)
 const ProductSchema = mongoose.Schema({
   name: { type: String, required: true },
   category: { type: String, required: true },

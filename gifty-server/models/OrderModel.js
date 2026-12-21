@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-// Collection 2: orders  (Text, Number, Boolean, Date)
 const OrderSchema = mongoose.Schema({
   customerName: { type: String, required: true },
   email: { type: String, required: true },
@@ -17,11 +16,11 @@ const OrderSchema = mongoose.Schema({
   subtotal: { type: Number, required: true },
   deliveryFee: { type: Number, required: true },
   total: { type: Number, required: true },
-  paymentMethod: { type: String, required: true }, // "Card" or "Cash on Delivery"
-  zoneName: { type: String, required: true }, // delivery zone found from the customer's location
-  distanceKm: { type: Number, required: true }, // distance from our Muscat warehouse
+  paymentMethod: { type: String, required: true },
+  zoneName: { type: String, required: true },
+  distanceKm: { type: Number, required: true },
   isPaid: { type: Boolean, default: false },
-  status: { type: String, default: "Pending" }, // Pending, Out for delivery, Delivered
+  status: { type: String, default: "Pending" },
   deliveryDate: { type: Date, required: true },
   orderDate: { type: Date, default: Date.now },
 });
