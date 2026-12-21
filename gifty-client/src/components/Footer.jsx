@@ -28,11 +28,13 @@ const Footer = () => {
               <li><Link to="/cart">Cart</Link></li>
               <li><Link to="/myorders">My Orders</Link></li>
               <li><Link to="/faqs">FAQ</Link></li>
+              <li><Link to="/about">About the Developers</Link></li>
             </ul>
           </Col>
 
           <Col md="3" className="mb-4">
             <h5>Contact Details</h5>
+            {/* TODO: put your own project contact details here */}
             <p className="footer-contact"><FaRegEnvelope /> <span>info@gifty.om</span></p>
             <p className="footer-contact"><FaPhoneAlt /> <span>+968 2400 0000</span></p>
             <p className="footer-contact"><FaMapMarkerAlt /> <span>Al Khuwair, Muscat, Sultanate of Oman</span></p>

@@ -1,4 +1,5 @@
 import { Container, Card, CardBody } from "reactstrap"
+import Developers from "./Developers"
 
 const About = () => {
     return (
@@ -52,6 +53,9 @@ const About = () => {
                     </p>
                 </CardBody>
             </Card>
+
+            {/* About the Developers section (in its own file: Developers.jsx) */}
+            <Developers />
         </Container>
     )
 }
