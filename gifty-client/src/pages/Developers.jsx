@@ -4,8 +4,8 @@ import { FaUserGraduate, FaBook, FaRobot } from "react-icons/fa";
 // TODO: put your real names and student IDs here
 const DEVELOPERS = [
   {
-    name: "Student 1 Name",
-    id: "Student ID",
+    name: "Sara Al-Azri",
+    id: "16s1879",
     role: "Backend & Ordering",
     work: [
       "Express API and server-side validation (index.js)",
@@ -17,8 +17,8 @@ const DEVELOPERS = [
     ],
   },
   {
-    name: "Student 2 Name",
-    id: "Student ID",
+    name: "Azza Al-jabri",
+    id: "16j19105",
     role: "Frontend & Testing",
     work: [
       "Design, layout and components (Header, Footer, cards)",
